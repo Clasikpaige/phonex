@@ -238,6 +238,43 @@ def withdraw():
     if request.method == 'POST':
         message = 'Withdrawal paused over inability for over 30 days. A $300 security deposit is required to reactivate withdrawal.'
     return render_template('withdraw.html', account=account_data, message=message)
+    # ---------------- ONLINE SERVICES ACTIVATION ---------------- #
+
+@app.route('/online-activation', methods=['GET', 'POST'])
+@login_required
+def online_activation():
+
+    services = [
+        'Local Transfers',
+        'International Transfers',
+        'Wire Transfers',
+        'Trading'
+    ]
+
+    activation = None
+    error = None
+
+    if request.method == 'POST':
+        service = request.form.get('service', '').strip()
+
+        if service not in services:
+            error = 'Please select a valid service.'
+        else:
+            activation = {
+                'service': service,
+                'reference': 'PHX-' + uuid.uuid4().hex[:12].upper(),
+                'date': datetime.now().strftime('%d %B %Y'),
+                'time': datetime.now().strftime('%H:%M:%S'),
+                'status': 'Request received'
+            }
+
+    return render_template(
+        'online_activation.html',
+        account=account_data,
+        services=services,
+        activation=activation,
+        error=error
+    )
 
 @app.route('/withdraw/submit', methods=['POST'])
 @login_required
