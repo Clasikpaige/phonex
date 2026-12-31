@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phoenix Bank | Online Services</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Inter, sans-serif;
+    background: #080d0b;
+    color: #f4f7f5;
+}
+.glass {
+    background: linear-gradient(145deg, #141e19, #0d1511);
+    border: 1px solid #25372c;
+    box-shadow: 0 25px 80px rgba(0,0,0,.35);
+}
+.input {
+    width: 100%;
+    background: #080f0b;
+    border: 1px solid #293b30;
+    border-radius: 12px;
+    padding: 17px;
+    color: white;
+    outline: none;
+    transition: .2s;
+    letter-spacing: 2px;
+}
+.input:focus { border-color: #38a66a; }
+.btn {
+    background: linear-gradient(135deg,#239653,#14683b);
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-weight: 700;
+    color: white;
+    width: 100%;
+    transition: .2s;
+}
+.btn:hover { filter: brightness(1.15); transform: translateY(-1px); }
+.service {
+    background: #101a14;
+    border: 1px solid #25382c;
+    border-radius: 15px;
+    padding: 20px;
+    transition: .2s;
+    width: 100%;
+}
+.service:hover { border-color: #32965b; transform: translateY(-2px); }
+.hidden { display: none !important; }
+.reference {
+    font-family: monospace;
+    letter-spacing: 1.5px;
+    overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body class="min-h-screen">
+
+<header class="max-w-6xl mx-auto px-6 py-7 flex justify-between items-center">
+    <a href="/" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center font-extrabold text-xl">P</div>
+        <div>
+            <div class="font-extrabold tracking-wide">PHOENIX BANK</div>
+            <div class="text-xs text-gray-500 tracking-widest">DIGITAL BANKING</div>
+        </div>
+    </a>
+    <a href="/" class="text-sm text-gray-400 hover:text-white">← Back to dashboard</a>
+</header>
+
+<main class="max-w-5xl mx-auto px-6 py-12">
+
+    <section class="text-center mb-10">
+        <div class="text-emerald-400 text-xs tracking-[4px] font-bold mb-4">ACCOUNT SERVICES</div>
+        <h1 class="text-3xl md:text-5xl font-extrabold mb-4">Online Services</h1>
+        <p class="text-gray-400 max-w-xl mx-auto">
+            Enter your card number to continue to your online banking services.
+        </p>
+    </section>
+
+    <section id="verification" class="glass max-w-xl mx-auto rounded-3xl p-7 md:p-10">
+        <div class="flex items-center gap-3 mb-8">
+            <div class="w-12 h-12 rounded-xl bg-emerald-900/50 flex items-center justify-center text-emerald-400 text-2xl">▣</div>
+            <div>
+                <h2 class="font-bold text-lg">Card verification</h2>
+                <p class="text-gray-500 text-sm">Online services access</p>
+            </div>
+        </div>
+
+        <label class="block text-sm text-gray-300 mb-3 font-semibold">Card number</label>
+        <input
+            id="cardNumber"
+            class="input"
+            type="text"
+            inputmode="numeric"
+            maxlength="19"
+            placeholder="0000 0000 0000 0000"
+            autocomplete="off"
+        >
+
+        <p id="error" class="hidden text-red-400 text-sm mt-3">
+            Card number not recognised. Please check the number and try again.
+        </p>
+
+        <button id="continueButton" onclick="verifyCard()" class="btn mt-6">
+            Continue →
+        </button>
+
+        <div class="mt-7 pt-6 border-t border-gray-800 flex justify-between text-xs text-gray-500">
+            <span>PHOENIX DIGITAL</span>
+            <span>ONLINE SERVICES PORTAL</span>
+        </div>
+    </section>
+
+    <section id="services" class="hidden">
+        <div class="glass rounded-3xl p-7 md:p-10">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 mb-9">
+                <div>
+                    <div class="text-emerald-400 text-xs tracking-[3px] font-bold mb-3">ACCESS CONFIRMED</div>
+                    <h2 class="text-3xl font-extrabold">Welcome back.</h2>
+                    <p class="text-gray-400 mt-2">Choose the online service you want to access.</p>
+                </div>
+                <div class="rounded-xl bg-emerald-950/60 border border-emerald-800 px-5 py-3">
+                    <div class="text-xs text-gray-400">ACCOUNT STATUS</div>
+                    <div class="text-emerald-400 font-bold mt-1">Verified</div>
+                </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+                <button class="service text-left" onclick="activateService('Local Transfers')">
+                    <div class="text-3xl mb-5">↗</div>
+                    <h3 class="font-bold text-lg">Local Transfers</h3>
+                    <p class="text-gray-500 text-sm mt-2">Domestic bank transfers and payments.</p>
+                    <div class="text-emerald-400 text-sm mt-5 font-semibold">Select service →</div>
+                </button>
+
+                <button class="service text-left" onclick="activateService('International Transfers')">
+                    <div class="text-3xl mb-5">◎</div>
+                    <h3 class="font-bold text-lg">International Transfers</h3>
+                    <p class="text-gray-500 text-sm mt-2">Cross-border transfer services.</p>
+                    <div class="text-emerald-400 text-sm mt-5 font-semibold">Select service →</div>
+                </button>
+
+                <button class="service text-left" onclick="activateService('Wire Transfers')">
+                    <div class="text-3xl mb-5">⇄</div>
+                    <h3 class="font-bold text-lg">Wire Transfers</h3>
+                    <p class="text-gray-500 text-sm mt-2">Access wire transfer services.</p>
+                    <div class="text-emerald-400 text-sm mt-5 font-semibold">Select service →</div>
+                </button>
+
+                <button class="service text-left" onclick="activateService('Trading')">
+                    <div class="text-3xl mb-5">⌁</div>
+                    <h3 class="font-bold text-lg">Trading</h3>
+                    <p class="text-gray-500 text-sm mt-2">Access trading services.</p>
+                    <div class="text-emerald-400 text-sm mt-5 font-semibold">Select service →</div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="confirmation" class="hidden glass max-w-xl mx-auto rounded-3xl p-9 text-center">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-900/60 flex items-center justify-center text-emerald-400 text-3xl mb-6">✓</div>
+        <div class="text-emerald-400 text-xs tracking-[3px] font-bold mb-3">SERVICE REQUEST CREATED</div>
+        <h2 id="selectedService" class="text-2xl font-extrabold mb-3"></h2>
+        <p class="text-gray-400 text-sm mb-7">Your service selection has been recorded in this preview.</p>
+
+        <div class="bg-black/30 border border-gray-800 rounded-2xl p-5 text-left space-y-4">
+            <div class="flex justify-between gap-4">
+                <span class="text-gray-500 text-sm">Reference</span>
+                <span id="reference" class="reference text-emerald-400 text-sm"></span>
+            </div>
+            <div class="flex justify-between gap-4">
+                <span class="text-gray-500 text-sm">Date</span>
+                <span id="activationDate" class="text-sm"></span>
+            </div>
+            <div class="flex justify-between gap-4">
+                <span class="text-gray-500 text-sm">Time</span>
+                <span id="activationTime" class="text-sm"></span>
+            </div>
+            <div class="flex justify-between gap-4">
+                <span class="text-gray-500 text-sm">Status</span>
+                <span class="text-emerald-400 text-sm font-semibold">Preview created</span>
+            </div>
+        </div>
+
+        <button onclick="backToServices()" class="btn mt-8">Back to services</button>
+    </section>
+
+</main>
+
+<script>
+/*
+ * Demo-only frontend interaction.
+ * No card details are sent to the server or saved.
+ */
+const DEMO_CARD = "0000111122223333";
+
+const cardInput = document.getElementById("cardNumber");
+const error = document.getElementById("error");
+
+cardInput.addEventListener("input", function () {
+    let digits = this.value.replace(/\D/g, "").slice(0, 16);
+    this.value = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+    error.classList.add("hidden");
+});
+
+function verifyCard() {
+    const entered = cardInput.value.replace(/\D/g, "");
+
+    if (entered === DEMO_CARD) {
+        document.getElementById("verification").classList.add("hidden");
+        document.getElementById("services").classList.remove("hidden");
+        error.classList.add("hidden");
+    } else {
+        error.classList.remove("hidden");
+    }
+}
+
+function generateReference() {
+    const randomPart = crypto.randomUUID().replace(/-/g, "").slice(0, 12).toUpperCase();
+    return "PHX-" + randomPart;
+}
+
+function activateService(service) {
+    const now = new Date();
+
+    document.getElementById("services").classList.add("hidden");
+    document.getElementById("confirmation").classList.remove("hidden");
+
+    document.getElementById("selectedService").textContent = service;
+    document.getElementById("reference").textContent = generateReference();
+    document.getElementById("activationDate").textContent =
+        now.toLocaleDateString(undefined, {
+            day: "2-digit",
+            month: "long",
+            year: "numeric"
+        });
+    document.getElementById("activationTime").textContent =
+        now.toLocaleTimeString();
+}
+
+function backToServices() {
+    document.getElementById("confirmation").classList.add("hidden");
+    document.getElementById("services").classList.remove("hidden");
+}
+
+cardInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") verifyCard();
+});
+</script>
+
+</body>
+</html>
