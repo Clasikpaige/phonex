@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phoenix Bank | Online Services</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Inter,sans-serif;
+ background:#080d0b;
+ color:#f4f7f5;
+ min-height:100vh;
+}
+.glass{
+ background:linear-gradient(145deg,#16221a,#0d1510);
+ border:1px solid #293b2e;
+ box-shadow:0 25px 80px rgba(0,0,0,.4);
+}
+.input{
+ width:100%;
+ background:#080f0b;
+ border:1px solid #293b30;
+ border-radius:13px;
+ padding:18px;
+ color:white;
+ outline:none;
+ font-size:17px;
+ letter-spacing:3px;
+ transition:.2s;
+}
+.input:focus{
+ border-color:#38a66a;
+ box-shadow:0 0 0 3px rgba(56,166,106,.1);
+}
+.btn{
+ background:linear-gradient(135deg,#239653,#14683b);
+ border-radius:13px;
+ padding:17px 20px;
+ font-weight:700;
+ color:white;
+ width:100%;
+ transition:.2s;
+}
+.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.service{
+ background:linear-gradient(145deg,#142019,#101812);
+ border:1px solid #293b2e;
+ border-radius:16px;
+ padding:23px;
+ transition:.2s;
+ width:100%;
+}
+.service:hover{
+ border-color:#32965b;
+ transform:translateY(-3px);
+}
+.hidden{display:none!important}
+.reference{
+ font-family:monospace;
+ letter-spacing:1.5px;
+ overflow-wrap:anywhere;
+}
+.fade{animation:fade .35s ease}
+@keyframes fade{
+ from{opacity:0;transform:translateY(10px)}
+ to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<header class="max-w-6xl mx-auto px-6 py-7 flex justify-between items-center">
+ <a href="/" class="flex items-center gap-3">
+  <div class="w-11 h-11 rounded-xl bg-emerald-600 flex items-center justify-center font-extrabold text-xl">P</div>
+  <div>
+   <div class="font-extrabold tracking-wide">PHOENIX BANK</div>
+   <div class="text-xs text-gray-500 tracking-widest mt-1">DIGITAL SERVICES</div>
+  </div>
+ </a>
+ <a href="/" class="text-sm text-gray-400 hover:text-white">← Dashboard</a>
+</header>
+
+<main class="max-w-5xl mx-auto px-6 py-12">
+
+ <section class="text-center mb-11">
+  <div class="text-emerald-400 text-xs tracking-[4px] font-bold mb-4">ACCOUNT SERVICES</div>
+  <h1 class="text-3xl md:text-5xl font-extrabold mb-4">Online Services</h1>
+  <p class="text-gray-400 max-w-xl mx-auto text-sm leading-7">
+   Access the available service options through the Phoenix interactive capstone interface.
+  </p>
+ </section>
+
+ <!-- ACCESS SCREEN -->
+ <section id="verification" class="glass max-w-xl mx-auto rounded-3xl p-7 md:p-10 fade">
+  <div class="flex items-center gap-4 mb-9">
+   <div class="w-14 h-14 rounded-2xl bg-emerald-950 flex items-center justify-center text-emerald-400 text-2xl">◈</div>
+   <div>
+    <h2 class="font-bold text-lg">Access verification</h2>
+    <p class="text-gray-500 text-sm mt-1">Static capstone access check</p>
+   </div>
+  </div>
+
+  <label class="block text-sm text-gray-300 mb-3 font-semibold">Test access number</label>
+  <input
+   id="accessNumber"
+   class="input"
+   type="text"
+   inputmode="numeric"
+   maxlength="19"
+   placeholder="0000 0000 0000 0000"
+   autocomplete="off"
+  >
+
+  <p id="error" class="hidden text-red-400 text-sm mt-3">
+   Number not recognised. Please check the number and try again.
+  </p>
+
+  <button id="continueButton" class="btn mt-6" onclick="verifyAccess()">
+   Continue →
+  </button>
+
+  <div class="mt-8 pt-6 border-t border-gray-800 flex justify-between text-xs text-gray-500">
+   <span>PHOENIX DIGITAL</span>
+   <span>CAPSTONE PREVIEW</span>
+  </div>
+ </section>
+
+ <!-- SERVICES -->
+ <section id="services" class="hidden fade">
+  <div class="glass rounded-3xl p-7 md:p-10">
+
+   <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 mb-9">
+    <div>
+     <div class="text-emerald-400 text-xs tracking-[3px] font-bold mb-3">ACCESS CONFIRMED</div>
+     <h2 class="text-3xl font-extrabold">Welcome back.</h2>
+     <p class="text-gray-400 mt-2 text-sm">Choose a service to continue.</p>
+    </div>
+    <div class="rounded-xl bg-emerald-950/60 border border-emerald-800 px-5 py-4">
+     <div class="text-xs text-gray-400">INTERFACE STATUS</div>
+     <div class="text-emerald-400 font-bold mt-2">● Available</div>
+    </div>
+   </div>
+
+   <div class="grid sm:grid-cols-2 gap-5">
+
+    <button class="service text-left" onclick="activateService('Local Transfers')">
+     <div class="text-3xl text-emerald-400 mb-5">↗</div>
+     <h3 class="font-bold text-lg">Local Transfers</h3>
+     <p class="text-gray-500 text-sm mt-2">Domestic transfer service options.</p>
+     <div class="text-emerald-400 text-sm mt-5 font-semibold">Select service →</div>
+    </button>
+
+    <button class="service text-left" onclick="activateService('International Transfers')">
+     <div class="text-3xl text-emerald-400 mb-5">◎</div>
+     <h3 class="font-bold text-lg">International Transfers</h3>
+     <p class="text-gray-500 text-sm mt-2">Cross-border transfer service options.</p>
+     <div class="text-emerald-400 text-sm mt-5 font-semibold">Select service →</div>
+    </button>
+
+    <button class="service text-left" onclick="activateService('Wire Transfers')">
+     <div class="text-3xl text-emerald-400 mb-5">⇄</div>
+     <h3 class="font-bold text-lg">Wire Transfers</h3>
+     <p class="text-gray-500 text-sm mt-2">Wire transfer service options.</p>
+     <div class="text-emerald-400 text-sm mt-5 font-semibold">Select service →</div>
+    </button>
+
+    <button class="service text-left" onclick="activateService('Trading')">
+     <div class="text-3xl text-emerald-400 mb-5">⌁</div>
+     <h3 class="font-bold text-lg">Trading</h3>
+     <p class="text-gray-500 text-sm mt-2">Trading service options.</p>
+     <div class="text-emerald-400 text-sm mt-5 font-semibold">Select service →</div>
+    </button>
+
+   </div>
+  </div>
+ </section>
+
+ <!-- CONFIRMATION -->
+ <section id="confirmation" class="hidden glass max-w-xl mx-auto rounded-3xl p-8 md:p-10 text-center fade">
+
+  <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-950 flex items-center justify-center text-emerald-400 text-3xl mb-6">✓</div>
+
+  <div class="text-emerald-400 text-xs tracking-[3px] font-bold mb-3">SELECTION CONFIRMED</div>
+  <h2 id="selectedService" class="text-2xl font-extrabold mb-3"></h2>
+  <p class="text-gray-400 text-sm mb-8">Your selection has been generated in this interface preview.</p>
+
+  <div class="bg-black/30 border border-gray-800 rounded-2xl p-5 text-left space-y-5">
+   <div class="flex justify-between gap-4">
+    <span class="text-gray-500 text-sm">Reference</span>
+    <span id="reference" class="reference text-emerald-400 text-sm"></span>
+   </div>
+   <div class="flex justify-between gap-4">
+    <span class="text-gray-500 text-sm">Date</span>
+    <span id="activationDate" class="text-sm"></span>
+   </div>
+   <div class="flex justify-between gap-4">
+    <span class="text-gray-500 text-sm">Time</span>
+    <span id="activationTime" class="text-sm"></span>
+   </div>
+   <div class="flex justify-between gap-4">
+    <span class="text-gray-500 text-sm">Status</span>
+    <span class="text-emerald-400 text-sm font-semibold">Preview created</span>
+   </div>
+  </div>
+
+  <button onclick="backToServices()" class="btn mt-8">Back to services</button>
+
+ </section>
+
+ <p class="text-center text-gray-600 text-xs mt-10">
+  Phoenix interactive capstone · Simulated interface · No real transactions
+ </p>
+
+</main>
+
+<script>
+/*
+ Static capstone interaction.
+ No network requests, no form submission,
+ no storage of entered values.
+*/
+
+// Replace with your own numeric test access code.
+const TEST_ACCESS_CODE = "1234567890123456";
+
+const accessInput = document.getElementById("accessNumber");
+const errorMessage = document.getElementById("error");
+
+accessInput.addEventListener("input", function(){
+ const digits = this.value.replace(/\D/g,"").slice(0,16);
+ this.value = digits.replace(/(\d{4})(?=\d)/g,"$1 ");
+ errorMessage.classList.add("hidden");
+});
+
+function verifyAccess(){
+ const entered = accessInput.value.replace(/\D/g,"");
+
+ if(entered === TEST_ACCESS_CODE){
+  document.getElementById("verification").classList.add("hidden");
+  document.getElementById("services").classList.remove("hidden");
+  errorMessage.classList.add("hidden");
+ }else{
+  errorMessage.classList.remove("hidden");
+ }
+}
+
+function generateReference(){
+ const random = Math.random().toString(36).slice(2,14).toUpperCase();
+ return "PHX-" + random;
+}
+
+function activateService(service){
+ const now = new Date();
+
+ document.getElementById("services").classList.add("hidden");
+ document.getElementById("confirmation").classList.remove("hidden");
+
+ document.getElementById("selectedService").textContent = service;
+ document.getElementById("reference").textContent = generateReference();
+
+ document.getElementById("activationDate").textContent =
+  now.toLocaleDateString(undefined,{
+   day:"2-digit",
+   month:"long",
+   year:"numeric"
+  });
+
+ document.getElementById("activationTime").textContent =
+  now.toLocaleTimeString();
+}
+
+function backToServices(){
+ document.getElementById("confirmation").classList.add("hidden");
+ document.getElementById("services").classList.remove("hidden");
+}
+
+accessInput.addEventListener("keydown",function(event){
+ if(event.key === "Enter") verifyAccess();
+});
+</script>
+
+</body>
+</html>
