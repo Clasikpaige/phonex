@@ -21,7 +21,7 @@ class User(UserMixin):
         self.password = password
 
 users = {
-    'jami': User('jami', 'Jami Caloway', 'jami3547'),
+    'jami': User('jami', 'Jami Caloway', 'jami2027'),
     'richard': User('richard', 'Richard Admin', 'admin2026')
 }
 
